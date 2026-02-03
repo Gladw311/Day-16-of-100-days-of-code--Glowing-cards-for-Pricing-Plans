@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 16 - Glowing Pricing Cards</title>
+    <style>
+        /* --- 1. BASE THEME & RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #020617; /* Deep tech background */
+            color: #eceff1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            /* Subtle mesh gradient for artsy feel */
+            background-image: radial-gradient(circle at 50% -20%, #1e293b, #020617);
+        }
+
+        .main {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .main__heading {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 3rem;
+            color: #eceff1;
+        }
+
+        /* --- 2. THE GRID (The Fix for the Sliver Error) --- */
+        .cards__inner {
+            display: grid;
+            /* Forces cards to be at least 300px wide so they don't squash */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            width: 100%;
+        }
+
+        /* --- 3. CARD STYLING --- */
+        .card {
+            --flow-space: 0.5em;
+            --hsl: var(--hue), var(--saturation), var(--lightness);
+            position: relative;
+            padding: 3rem 2rem;
+            background-color: transparent; /* Matches reference code */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            
+            /* Entrance Animation */
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Specific HSL Values from Reference */
+        .card:nth-child(1) { --hue: 165; --saturation: 82.26%; --lightness: 51.37%; animation-delay: 0.1s; }
+        .card:nth-child(2) { --hue: 291.34; --saturation: 95.9%; --lightness: 61.76%; animation-delay: 0.2s; }
+        .card:nth-child(3) { --hue: 33.85; --saturation: 100%; --lightness: 49.61%; animation-delay: 0.3s; }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: hsla(var(--hsl), 0.5);
+        }
+
+        /* --- 4. THE INTERACTIVE GLOW --- */
+        .card__glow {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(
+                600px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
+                hsla(var(--hsl), 0.15),
+                transparent 40%
+            );
+        }
+
+        .card__content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card__label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: hsla(var(--hsl), 1);
+            margin-bottom: 0.5rem;
+        }
+
+        .card__price {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .card__list {
+            list-style: none;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+            color: #94a3b8;
+        }
+
+        .card__list li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .card__cta {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: none;
+            background-color: hsla(var(--hsl), 1);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 15px hsla(var(--hsl), 0.3);
+            margin-top: auto;
+        }
+
+        /* --- 5. ANIMATIONS & RESPONSIVENESS (AT THE END) --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .cards__inner {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+            .card {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<section class="main">
+    <h1 class="main__heading">Pricing</h1>
+    <div class="cards__inner" id="cards-container">
+        
+        <div class="card">
+            <div class="card__glow"></div>
+            <div class="card__content">
+                <span class="card__label">Basic</span>
+                <h2 class="card__price">$9.99</h2>
+                <ul class="card__list">
+                    <li>✓ Access to standard workouts</li>
+                    <li>✓ Email support</li>
+                </ul>
+                <button class="card__cta">Get Started</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card__glow"></div>
+            <div class="card__content">
+                <span class="card__label">Pro</span>
+                <h2 class="card__price">$19.99</h2>
+                <ul class="card__list">
+                    <li>✓ Priority Email support</li>
+                    <li>✓ Exclusive Q&A sessions</li>
+                </ul>
+                <button class="card__cta">Upgrade to Pro</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card__glow"></div>
+            <div class="card__content">
+                <span class="card__label">Ultimate</span>
+                <h2 class="card__price">$29.99</h2>
+                <ul class="card__list">
+                    <li>✓ 24/7 Priority support</li>
+                    <li>✓ 1-on-1 coaching</li>
+                </ul>
+                <button class="card__cta">Go Ultimate</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    const container = document.querySelector("#cards-container");
+    const cards = document.querySelectorAll(".card");
+
+    container.onmousemove = (e) => {
+        for (const card of cards) {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            card.style.setProperty("--mouse-x", `${x}px`);
+            card.style.setProperty("--mouse-y", `${y}px`);
+        }
+    };
+
+    // Reset glow when mouse leaves
+    cards.forEach(card => {
+        card.onmouseleave = () => {
+            card.style.setProperty("--mouse-x", `-1000px`);
+            card.style.setProperty("--mouse-y", `-1000px`);
+        };
+    });
+</script>
+
+</body>
+</html>

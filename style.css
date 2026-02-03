@@ -1,0 +1,156 @@
+   /*---RESET & THEME VARIABLES---*/
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            :root {
+                --bg-deep: #020617;
+                --bg-accent: #0f172a;
+                --card-glass: rgba(30, 41, 59, 0.7);
+                --font-main: 'Segoe UI' , Roboto, Helvetica, Arial, sans-serif;
+            }
+            /*--- CINEMATIC BACKGROUND ---*/
+            body {
+                background-color: var(--bg-deep);
+                background-image: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%),
+                radial-gradient(at 50% 0%,hsla(225,39%,30%,0.2) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,0.1) 0, transparent 50%);
+                color: #f8fafc;
+                font-family: var(--font-main);
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow-x: hidden;
+                padding: 2rem;
+            }
+            .main {
+                max-width: 100px;
+                width: 100%;
+            }
+            .main__heading {
+                text-align: center;
+                font-size: clamp(2rem, 5vw, 3rem);
+                margin-bottom: 3rem;
+                background: linear-gradient(to bottom, #fff, #94a3b8);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                font-weight: 800;
+            }
+            /* ---CARD GRID ---*/
+            .cards__inner {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 2rem;
+                justify-content: center;
+            }
+            /* --- THE GLOWING CARD ---*/
+            .card {
+                --hsl: var(--hue),
+                var(--saturation), var(--lightness);
+                position: relative;
+                flex: 1 1 300px;
+                min-height: 450px;
+                background-color: var(--card-glass);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 24px;
+                padding: 2.5rem;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                transition: transforn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s;
+                /*Entrance Animation */
+                opacity: 0;
+                animation: fadeInUp 0.8s ease-out forwards;
+            }
+            /* HSL Values from your Image */
+            .card:nth-child(1) {--hue: 165; --saturation: 82.26%; --lightness:
+            51.37%; animation-delay: 0.1s; }
+            .card:nth-child(2) {--hue: 291; --saturation: 95.9%; --lightness:
+            61.76%; animation-delay: 0.3s; }
+            .card:nth-child(3) {--hue: 33; --saturation: 100%; --lightness: 50%;
+            animation-delay: 0.5s; }
+            .card:hover {
+                transform: translateY(-10px);
+                border-color: hsla(var(--hsl), 0.5);
+            }
+            /* THE INTERACTIVE GLOW LAYER */
+            .card__glow {
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(
+                    600px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
+                    hsla(var(--hsl), 0.15), transparent 40%
+                );
+                z-index: 1;
+                pointer-events: none;
+            };
+            /* CONTENT STYLING */
+            .card__content {
+                position: relative;
+                z-index: 2;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+            .card__label {
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                font-size: 0.75rem;
+                color: hsla(var(--hsl), 1);
+                font-weight: 700;
+                margin-bottom: 0.5rem;
+            }
+            .card__price {
+                font-size: 2.5rem;
+                font-weight: 800;
+                margin-bottom: 1.5rem;
+            }
+            .card__list {
+                list-style: none;
+                margin-bottom: 2rem;
+                flex-grow: 1;
+            }
+            .card__list li {
+                margin-bottom: 0.75rem;
+                color: #94a3b8;
+                font-size: 0.95rem;
+                display: flex;
+                align-items: center;
+            }
+            .card__list li::before {
+                content:"✓";
+                color: hsla(var(--hsl), 1);
+                margin-right: 10px;
+                font-weight: bold;
+            }
+            .card__cta {
+                width: 100%;
+                padding: 1rem;
+                border-radius: 12px;
+                border: none;
+                background: hsla(var(--hsl), 1);
+                color: white;
+                font-weight: 700;
+                cursor: pointer;
+                transition: filter 0.3s, transform 0.2s;
+                box-shadow: 0 10px 20px -5px hsla(var(--hsl), 0.4);
+            }
+            .card__cta:hover {
+                filter: brightness(1.2);
+                transform: scale(1.02);
+            }
+            /* RESPONSIVENESS */
+            @media (max-width: 768px) {
+            .cards__inner { flex-direction: column; align-items: center; }
+            .card { width: 100%; max-width: 350px; }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
